@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🛒 Sistema de Supermercado</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>🛒 Supermercado Online</h1>
+            <p>Sistema de gestión de inventario</p>
+        </header>
+
+        <main class="main-content">
+            <!-- Formulario para agregar productos -->
+            <section class="formulario-section">
+                <h2>➕ Agregar Producto</h2>
+                <form id="formProducto" class="form">
+                    <div class="form-group">
+                        <label for="nombre">Nombre del Producto:</label>
+                        <input type="text" id="nombre" name="nombre" placeholder="Ej: Leche Integral" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="categoria">Categoría:</label>
+                        <select id="categoria" name="categoria" required>
+                            <option value="">-- Selecciona una categoría --</option>
+                            <option value="Lácteos">Lácteos</option>
+                            <option value="Panadería">Panadería</option>
+                            <option value="Carnes">Carnes</option>
+                            <option value="Frutas y Verduras">Frutas y Verduras</option>
+                            <option value="Bebidas">Bebidas</option>
+                            <option value="Despensa">Despensa</option>
+                            <option value="Congelados">Congelados</option>
+                            <option value="Otros">Otros</option>
+                        </select>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="precio">Precio ($):</label>
+                            <input type="number" id="precio" name="precio" placeholder="0.00" step="0.01" min="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="cantidad">Cantidad:</label>
+                            <input type="number" id="cantidad" name="cantidad" placeholder="0" min="0" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-primary">✅ Agregar Producto</button>
+                </form>
+            </section>
+
+            <!-- Tabla de productos -->
+            <section class="productos-section">
+                <h2>📦 Inventario de Productos</h2>
+                <div class="tabla-container">
+                    <table id="tablaProductos" class="tabla">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nombre</th>
+                                <th>Categoría</th>
+                                <th>Precio</th>
+                                <th>Cantidad</th>
+                                <th>Total</th>
+                                <th>Fecha</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="cuerpoTabla">
+                            <tr class="cargando">
+                                <td colspan="8">⏳ Cargando productos...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Resumen -->
+            <section class="resumen-section">
+                <div class="card-resumen">
+                    <h3>📊 Resumen de Inventario</h3>
+                    <p>Total de productos: <strong id="totalProductos">0</strong></p>
+                    <p>Valor total en inventario: <strong id="valorTotal">$0.00</strong></p>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>© 2026 Sistema de Supermercado | Conectado a Azure SQL Database</p>
+        </footer>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
